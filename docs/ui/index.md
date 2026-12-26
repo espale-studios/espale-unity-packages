@@ -8,6 +8,8 @@
 openupm add com.espale.ui
 ```
 
+**OpenUPM page:** [com.espale.ui](https://openupm.com/packages/com.espale.ui/) shows the latest version and the release history.
+
 **Dependencies:** [Utilities](../utilities/index.md), [Localization](../localization/index.md), TextMeshPro `3.0.4` and [NaughtyAttributes](https://github.com/dbrizov/NaughtyAttributes) `2.1.4`. See [Getting started](../getting-started.md) for other ways to install.
 
 ## Creating UI elements

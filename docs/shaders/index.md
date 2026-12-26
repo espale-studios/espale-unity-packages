@@ -8,6 +8,8 @@
 openupm add com.espale.shaders
 ```
 
+**OpenUPM page:** [com.espale.shaders](https://openupm.com/packages/com.espale.shaders/) shows the latest version and the release history.
+
 **Dependencies:** Shader Graph `14.0.0`. See [Getting started](../getting-started.md) for other ways to install.
 
 ## Requirements

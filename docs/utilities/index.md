@@ -10,6 +10,8 @@ It is the base package: [Localization](../localization/index.md) and [UI](../ui/
 openupm add com.espale.utilities
 ```
 
+**OpenUPM page:** [com.espale.utilities](https://openupm.com/packages/com.espale.utilities/) shows the latest version and the release history.
+
 **Dependencies:** Input System `1.3.0`, URP `14.0.0`, [NaughtyAttributes](https://github.com/dbrizov/NaughtyAttributes) `2.1.4`. See [Getting started](../getting-started.md) for other ways to install.
 
 ## What's inside

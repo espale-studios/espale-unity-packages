@@ -14,6 +14,8 @@
 openupm add com.espale.localization
 ```
 
+**OpenUPM page:** [com.espale.localization](https://openupm.com/packages/com.espale.localization/) shows the latest version and the release history.
+
 **Dependencies:** [Utilities](../utilities/index.md) and TextMeshPro `3.0.4`. See [Getting started](../getting-started.md) for other ways to install.
 
 ## Quick example

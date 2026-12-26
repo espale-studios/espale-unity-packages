@@ -43,12 +43,17 @@ Or add the same thing to `Packages/manifest.json` directly:
     }
   ],
   "dependencies": {
-    "com.espale.utilities": "1.1.0"
+    "com.espale.utilities": "1.2.0"
   }
 }
 ```
 
-Check each package's page on [OpenUPM](https://openupm.com/packages/?q=com.espale) for its latest version.
+Check each package's page on OpenUPM for its latest version:
+
+- [Utilities](https://openupm.com/packages/com.espale.utilities/): `com.espale.utilities`
+- [Localization](https://openupm.com/packages/com.espale.localization/): `com.espale.localization`
+- [UI](https://openupm.com/packages/com.espale.ui/): `com.espale.ui`
+- [Shaders](https://openupm.com/packages/com.espale.shaders/): `com.espale.shaders`
 
 ## Assemblies and namespaces
 

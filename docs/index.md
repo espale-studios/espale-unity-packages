@@ -48,17 +48,18 @@ Dependencies, including other Espale packages, are installed for you. See [Getti
 
 ## How the packages fit together
 
-| Package | Depends on |
-| --- | --- |
-| [Utilities](utilities/index.md) | Input System, URP, [NaughtyAttributes](https://github.com/dbrizov/NaughtyAttributes) |
-| [Localization](localization/index.md) | Utilities, TextMeshPro |
-| [UI](ui/index.md) | Utilities, Localization, TextMeshPro, NaughtyAttributes |
-| [Shaders](shaders/index.md) | Shader Graph |
+| Package | Depends on | OpenUPM |
+| --- | --- | --- |
+| [Utilities](utilities/index.md) | Input System, URP, [NaughtyAttributes](https://github.com/dbrizov/NaughtyAttributes) | [com.espale.utilities](https://openupm.com/packages/com.espale.utilities/) |
+| [Localization](localization/index.md) | Utilities, TextMeshPro | [com.espale.localization](https://openupm.com/packages/com.espale.localization/) |
+| [UI](ui/index.md) | Utilities, Localization, TextMeshPro, NaughtyAttributes | [com.espale.ui](https://openupm.com/packages/com.espale.ui/) |
+| [Shaders](shaders/index.md) | Shader Graph | [com.espale.shaders](https://openupm.com/packages/com.espale.shaders/) |
 
 OpenUPM installs these dependencies for you.
 
 ## Links
 
+- [All Espale packages on OpenUPM](https://openupm.com/packages/?q=com.espale)
 - [Source code on GitHub](https://github.com/espale-studios/espale-unity-packages)
 - [Report a bug or request a feature](https://github.com/espale-studios/espale-unity-packages/issues)
 - [Espale Studios](https://espalestudios.com)
