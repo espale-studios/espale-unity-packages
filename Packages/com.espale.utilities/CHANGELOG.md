@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- Added JSON saves to `SaveUtilities`. Pass `SaveFormat.Json` to the new `SaveValue` and `ReadValue` overloads to use Unity's `JsonUtility` and a `.json` file. This is recommended for new saves, because reading a tampered binary file can run code. Without a format, both methods still use the binary `.save` files. Reading with `SaveFormat.Json` never opens a `.save` file, so a game that switches formats has to migrate its old saves itself.
+- Added `SaveUtilities.SaveBytes` and `SaveUtilities.ReadBytes` for pictures and other big data, saved as `.bytes` files.
+- Added a `SaveUtilities.ClearValue` overload that takes a `SaveFormat`.
+- Added `SaveUtilities.Exists`, `SaveUtilities.Delete`, `SaveUtilities.DeleteFolder` and `SaveUtilities.GetNames`.
+
+### Fixed
+
+- A crash or an error while saving no longer ruins the previous save file. Saves are written to a `.new` file first and then swapped in.
+- `SaveUtilities.SaveValue` and `SaveUtilities.ReadValue` no longer leave the file locked when they fail.
+
 ## [1.1.0] - 2026-02-2
 
 ### Added
