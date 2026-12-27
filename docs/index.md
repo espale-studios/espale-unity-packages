@@ -13,7 +13,7 @@ Open-source Unity packages made by **Espale Studios** while building our own gam
 <div class="espale-cards">
   <a class="espale-card" href="utilities/index.md">
     <strong>Utilities</strong>
-    Math, random, color, save and debug helpers, a generic singleton and small 2D components.
+    Math, random, color, save and debug helpers, sounds and music, a generic singleton and small 2D components.
     <br><code>com.espale.utilities</code>
   </a>
   <a class="espale-card" href="localization/index.md">

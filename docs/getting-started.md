@@ -43,7 +43,7 @@ Or add the same thing to `Packages/manifest.json` directly:
     }
   ],
   "dependencies": {
-    "com.espale.utilities": "1.2.0"
+    "com.espale.utilities": "1.3.0"
   }
 }
 ```
@@ -61,7 +61,7 @@ Each package ships its code in its own assembly definitions, so if your scripts 
 
 | Package | Runtime assembly | Editor assembly | Namespaces |
 | --- | --- | --- | --- |
-| Utilities | `Espale.Utilities.Runtime` | `Espale.Utilities.Editor` | `Espale.Utilities`, `Espale.Utilities.Components`, `Espale.Utilities.Components.Colliders`, `Espale.Utilities.Components.Randomizers` |
+| Utilities | `Espale.Utilities.Runtime` | `Espale.Utilities.Editor` | `Espale.Utilities`, `Espale.Utilities.Audio`, `Espale.Utilities.Components`, `Espale.Utilities.Components.Colliders`, `Espale.Utilities.Components.Randomizers` |
 | Localization | `Espale.Localization.Runtime` | `Espale.Localization.Editor` | `Espale.Localization` |
 | UI | `Espale.UI.Runtime` | `Espale.UI.Editor` | `Espale.UI`, `Espale.UI.Layers` |
 | Shaders | (no code) | | |

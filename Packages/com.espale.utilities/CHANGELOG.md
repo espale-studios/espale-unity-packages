@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-27
+
+### Added
+
+- Added `BufferedAction`, which remembers a button press for a short time.
+- Added `NumberFormatter` for shortening big numbers, such as 1.2K and 4.5M.
+- Added sounds and music in the new `Espale.Utilities.Audio` namespace:
+  - `Sound`, a set of clips with a volume, a random pitch range and a cooldown.
+  - `AudioManager`, which plays sounds from a pool of audio sources, panned by where they show on the screen, in 3D or following an object.
+  - `AudioChannel` for the mixer group, volume, pausing and placement that a kind of sound shares.
+  - `AudioHandle` for stopping, fading out or changing the volume of a playing sound.
+  - `MusicTrack` and `MusicPlayer` for crossfades, gapless intros, loops, pausing and seeking.
+- Added `Singleton.OnInstanceDestroyed` for cleanup that must not run for a duplicate, and `Singleton.IsActiveInstance`.
+
+### Changed
+
+- Renamed `AudioUtilities` to `AudioHelpers` and moved it to the `Espale.Utilities.Audio` namespace. The old name still works, with a warning. To update a file, add `using Espale.Utilities.Audio;` and replace `AudioUtilities` with `AudioHelpers`.
+- `Singleton.Awake` is now virtual. Classes that hide it with `new` keep working.
+- `Singleton` now has a virtual `OnDestroy`. A class with its own `OnDestroy` keeps working, but gets a compiler warning (CS0114) until it overrides `OnDestroy` or moves its cleanup to `OnInstanceDestroyed`.
+
+### Fixed
+
+- Fixed the documentation and repository links of the package.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

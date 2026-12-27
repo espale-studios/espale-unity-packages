@@ -1,6 +1,6 @@
 # Utilities
 
-`com.espale.utilities` is a collection of small, general-purpose tools for 2D game development: static helper classes for math, randomness, colors, strings, audio, input and debugging, a simple save system, a generic singleton and a handful of ready-made components.
+`com.espale.utilities` is a collection of small, general-purpose tools for 2D game development: static helper classes for math, randomness, colors, strings, audio, input and debugging, a simple save system, sounds and music, a generic singleton and a handful of ready-made components.
 
 It is the base package: [Localization](../localization/index.md) and [UI](../ui/index.md) both depend on it.
 
@@ -25,7 +25,6 @@ openupm add com.espale.utilities
 | <xref:Espale.Utilities.CollectionUtilities> | Removing duplicates and picking a random item from any `IEnumerable`. |
 | <xref:Espale.Utilities.ColorUtilities> | Extra named colors, brightening, darkening, grayscale and per-channel replacement. |
 | <xref:Espale.Utilities.StringUtilities> | Word wrapping and scientific notation with rich text `sup` tags. |
-| <xref:Espale.Utilities.AudioUtilities> | Linear volume to decibel conversion and random clip picking. |
 | <xref:Espale.Utilities.InputUtilities> | Detecting the connected gamepad and its platform (Xbox, PlayStation, Nintendo). |
 | <xref:Espale.Utilities.GizmoUtilities> | Drawing arrows and crosses as gizmos. |
 | <xref:Espale.Utilities.BetterDebug> | `Debug.Log`, `DrawRay` and `DrawLine` wrappers that only run in the editor. |
@@ -39,6 +38,18 @@ See [Helper classes](helpers/index.md) for examples.
 | --- | --- |
 | <xref:Espale.Utilities.SaveUtilities> | Saves and loads serializable values to files under `Application.persistentDataPath`. See [Saving values](save-utilities.md). |
 | <xref:Espale.Utilities.Singleton`1> | A `MonoBehaviour` singleton base class that survives scene loads. See [Singleton](singleton.md). |
+| <xref:Espale.Utilities.BufferedAction> | Remembers a button press for a short time, such as a jump just before landing. See [BufferedAction](buffered-action.md). |
+| <xref:Espale.Utilities.NumberFormatter> | Shortens big numbers, such as 1.2K and 4.5M. See [NumberFormatter](number-formatter.md). |
+
+### Audio (`Espale.Utilities.Audio`)
+
+| Type | What it does |
+| --- | --- |
+| <xref:Espale.Utilities.Audio.AudioManager> | Plays sounds from a pool of audio sources, with random clips and pitch, cooldowns, fades and stereo panning. |
+| <xref:Espale.Utilities.Audio.MusicPlayer> | Plays music with crossfades, gapless intros, pausing and seeking. |
+| <xref:Espale.Utilities.Audio.AudioHelpers> | Linear volume to decibel conversion and random clip picking. |
+
+See [Audio](audio/index.md) for a quick start.
 
 ### Components
 

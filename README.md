@@ -109,6 +109,8 @@ openupm add com.espale.ui
 [![openupm](https://img.shields.io/badge/dynamic/json?color=brightgreen&label=downloads&query=%24.downloads&suffix=%2Fmonth&url=https%3A%2F%2Fpackage.openupm.com%2Fdownloads%2Fpoint%2Flast-month%2Fcom.espale.utilities)](https://openupm.com/packages/com.espale.utilities/)
 
 Contains useful Runtime & Editor classes to fasten your development process.
+- Saving, input buffering and number formatting.
+- Pooled sounds with random clips and pitch, and music with crossfades and gapless intros.
 
 #### Installation
 

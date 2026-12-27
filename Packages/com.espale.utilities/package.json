@@ -2,15 +2,16 @@
     "name": "com.espale.utilities",
     "displayName": "Espale Studios - Utilities",
     "description": "Espale Utilities is a comprehensive collection of pre-built tools and assets designed to expedite and optimize various aspects of 2D game development.\n\nwww.espalestudios.com",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "unity": "2022.3",
     "unityRelease": "4f1",
-    "documentationUrl": "https://github.com/espale-studios/espale-unity-packages/wiki/Utilities",
+    "documentationUrl": "https://docs.espalestudios.com/utilities/",
     "changelogUrl": "https://github.com/espale-studios/espale-unity-packages/blob/main/Packages/com.espale.utilities/CHANGELOG.md",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "repository": "https://github.com/espale-studios/espale-utilities.git"
+        "url": "https://github.com/espale-studios/espale-unity-packages.git",
+        "directory": "Packages/com.espale.utilities"
     },
     "author": {
         "name": "Espale Studios",
@@ -19,6 +20,7 @@
     },
     "dependencies": {
         "com.unity.inputsystem": "1.3.0",
+        "com.unity.modules.audio": "1.0.0",
         "com.unity.modules.jsonserialize": "1.0.0",
         "com.unity.render-pipelines.universal": "14.0.0",
         "com.dbrizov.naughtyattributes": "2.1.4"

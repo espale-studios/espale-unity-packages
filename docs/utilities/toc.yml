@@ -13,8 +13,6 @@
       href: helpers/color-utilities.md
     - name: StringUtilities
       href: helpers/string-utilities.md
-    - name: AudioUtilities
-      href: helpers/audio-utilities.md
     - name: InputUtilities
       href: helpers/input-utilities.md
     - name: GizmoUtilities
@@ -27,6 +25,21 @@
   href: save-utilities.md
 - name: Singleton<T>
   href: singleton.md
+- name: BufferedAction
+  href: buffered-action.md
+- name: NumberFormatter
+  href: number-formatter.md
+- name: Audio
+  href: audio/index.md
+  items:
+    - name: Playing sounds
+      href: audio/sounds.md
+    - name: Channels
+      href: audio/channels.md
+    - name: MusicPlayer
+      href: audio/music-player.md
+    - name: AudioHelpers
+      href: audio/audio-helpers.md
 - name: Components
   href: components/index.md
   items:
