@@ -11,6 +11,8 @@
       href: editor-tools/key-editor.md
     - name: LanguageManager
       href: editor-tools/language-manager.md
+    - name: TranslationCheck
+      href: editor-tools/translation-check.md
     - name: LocalizedKeyAttribute
       href: editor-tools/localized-key-attribute.md
 - name: TextLocalizer

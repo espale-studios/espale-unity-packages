@@ -49,23 +49,26 @@ Add a **Text Localizer** component to a GameObject with a TextMeshPro UI text or
 
 ## Pick the language at startup
 
-The current language is English when the game starts and isn't saved between sessions. Set it yourself when the game boots, for example from a saved setting or from the player's system language:
+The current language is English when the game starts. Call `LoadSavedOrSystemLanguage` once when the game boots to switch to the language the player chose before. If there isn't one, it uses the player's system language, and if your game doesn't have that either, English:
 
 ```csharp
 using Espale.Localization;
 using UnityEngine;
 
-public class LanguageBootstrap : MonoBehaviour
+public static class LanguageBootstrap
 {
-    private void Awake()
-    {
-        var language = LanguageTools.LanguageFromSystemLanguage(Application.systemLanguage);
-
-        // SetCurrentLanguage returns false if the game has no file for that language.
-        if (!Localizator.SetCurrentLanguage(language))
-            Localizator.SetCurrentLanguage(Language.English);
-    }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void LoadLanguage() => Localizator.LoadSavedOrSystemLanguage();
 }
 ```
+
+When the player picks a language, save it:
+
+```csharp
+Localizator.SetCurrentLanguage(Language.Turkish);
+Localizator.SaveCurrentLanguage();
+```
+
+The language is saved in `PlayerPrefs`. If your game keeps its settings somewhere else, save the language there and call `SetCurrentLanguage` yourself.
 
 See [Scripting](scripting.md) for the rest of the API.

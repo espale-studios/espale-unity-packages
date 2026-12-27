@@ -24,6 +24,8 @@ namespace Espale.Localization
         public const string LNG_NAME_KEY = "lng_name";
         public const string LOCALIZATION_ERROR_KEY = "lng_error";
 
+        private const string SAVED_LANGUAGE_PREF = "espale.localization.language";
+
         /// <summary>
         /// An array which consists of all the keys.
         /// </summary>
@@ -112,6 +114,51 @@ namespace Espale.Localization
         }
         
         /// <summary>
+        /// Returns the localized value for the given key with its <c>{0}</c>, <c>{1}</c>... placeholders replaced by the given
+        /// arguments. Falls back to English and then to the localization error, like <see cref="GetString"/>.
+        /// </summary>
+        /// <remarks>
+        /// Numbers and dates are written the way the current language writes them. If the value has a broken placeholder, it is
+        /// returned without replacing anything instead of throwing an error.
+        /// </remarks>
+        /// <param name="key">The localized key</param>
+        /// <param name="args">Values to put in the placeholders</param>
+        /// <returns>the localized value with the arguments in place</returns>
+        public static string GetFormattedString(string key, params object[] args) => Format(GetString(key), args);
+
+        /// <summary>
+        /// Returns the localized value for the given key, or the given text if the key doesn't exist or has no value in the
+        /// current language and the fallback language.
+        /// </summary>
+        /// <param name="key">The localized key</param>
+        /// <param name="defaultText">Text to return when there is no value</param>
+        /// <param name="fallBackLanguage">Language to use if the current language has no localization for the given key</param>
+        /// <returns>the localized value, or <paramref name="defaultText"/></returns>
+        public static string GetStringOrDefault(string key, string defaultText, Language fallBackLanguage=Language.English)
+        {
+            var result = GetString(key, fallBackLanguage, returnErrorString: false);
+            return string.IsNullOrEmpty(result) ? defaultText : result;
+        }
+
+        /// <summary>
+        /// Puts the arguments in the placeholders of the text, using the culture of the current language.
+        /// </summary>
+        /// <returns>the formatted text, or the text as it is if there are no arguments or a placeholder is broken</returns>
+        internal static string Format(string text, object[] args)
+        {
+            if (args == null || args.Length == 0) return text;
+
+            try
+            {
+                return string.Format(LanguageTools.CultureFromLanguage(currentLanguage), text, args);
+            }
+            catch (FormatException)
+            {
+                return text;
+            }
+        }
+
+        /// <summary>
         ///  Returns the localized value of the given key in the current language without any fallback language.
         /// </summary>
         /// <param name="key">The localized key</param>
@@ -151,7 +198,8 @@ namespace Espale.Localization
             var keyIndex = GetIndexOfKey(key);
 
             return LocalizedValues.Keys
-                .Select(language => !string.IsNullOrWhiteSpace(LocalizedValues[language][keyIndex]))
+                // A language file with missing lines can be shorter than the keys file.
+                .Select(language => !string.IsNullOrWhiteSpace(LocalizedValues[language].ElementAtOrDefault(keyIndex)))
                 .ToArray();
         }
 
@@ -240,10 +288,24 @@ namespace Espale.Localization
         /// Tries to rename the given key, returns true if successful.
         /// </summary>
         /// <param name="key">name of the key to rename</param>
-        /// <param name="newName">new desired name of the current key</param>
+        /// <param name="newName">new desired name of the current key, gets converted to the key format</param>
         /// <returns>true, if rename was successful, else false</returns>
         public static bool RenameKey(string key, string newName)
         {
+            newName = ConvertRawToKey(newName);
+
+            // Check for special keys
+            if (key == LNG_NAME_KEY || key == LOCALIZATION_ERROR_KEY)
+            {
+                Debug.LogWarning($"You can not rename the \"{key}\" key");
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                Debug.LogError("Tried to rename a key to an empty name");
+                return false;
+            }
+
             // Check if the rename is valid.
             var oldKeyRowIndex = GetIndexOfKey(key);
             var newKeyRowIndex = GetIndexOfKey(newName);
@@ -252,7 +314,7 @@ namespace Espale.Localization
                 Debug.LogError("Tried to rename a key that doesn't exist");
                 return false;
             }
-            if (newKeyRowIndex == -1)
+            if (newKeyRowIndex != -1)
             {
                 Debug.LogError("Tried to change the name of a key to an in-use key");
                 return false;
@@ -291,17 +353,20 @@ namespace Espale.Localization
         /// <param name="saveToFile">if true, will save to the file. Only use false if you are mass editing and call <c>Localizator.SaveLocalizationFile</c> afterwards</param>
         public static void AddLocalizedValue(string key, string localizedValue, Language language, bool saveToFile=true)
         {
+            var languageValues = LocalizedValues[language];
+
+            // If the key doesn't exists, create it. `AddKey` converts the name to the key format, so search for the converted name.
+            if (!DoesContainKey(key))
+            {
+                key = ConvertRawToKey(key);
+                AddKey(key);
+            }
+
             // If the user is trying to re-add the same value, return
             if (GetStringWithLanguage(key, language, false) == localizedValue) return;
             
-            localizedValue = DisplayLocalizedValToSavedLocalizedVal(localizedValue);
-            
-            // If the key doesn't exists, create it.
-            var keyIndex = GetIndexOfKey(key);
-            if (keyIndex == -1) AddKey(key);
-            
             // Update the value
-            LocalizedValues[language][keyIndex] = localizedValue;
+            languageValues[GetIndexOfKey(key)] = DisplayLocalizedValToSavedLocalizedVal(localizedValue);
 
             if (saveToFile) SaveLocalizationFile();
         }
@@ -365,7 +430,7 @@ namespace Espale.Localization
                 else
                 {
                     // Get rid of the path for the ISO code search, if there is a path (there won't be a path before on builds.)
-                    var lngName = fileName.Replace(".txt", "").Split("\\").Last();
+                    var lngName = Path.GetFileNameWithoutExtension(fileName);
                     localizedValues[LanguageTools.LanguageFromIsoCode(lngName)] = ReadAllLines(fileName).ToList();
                 }
             }
@@ -415,6 +480,40 @@ namespace Espale.Localization
         }
         
         public static Language GetCurrentLanguage() => currentLanguage;
+
+        /// <summary>
+        /// Saves the current language to <c>PlayerPrefs</c>, so <see cref="LoadSavedOrSystemLanguage"/> can pick it the next
+        /// time the game starts. Call it when the player chooses a language.
+        /// </summary>
+        public static void SaveCurrentLanguage()
+        {
+            PlayerPrefs.SetString(SAVED_LANGUAGE_PREF, LanguageTools.IsoCodeFromLanguage(currentLanguage));
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>
+        /// Switches to the language saved with <see cref="SaveCurrentLanguage"/>. If there isn't one, switches to the language
+        /// of the player's system, and if the project doesn't have that either, to the given default language. Call it once
+        /// when the game starts, the package never calls it by itself.
+        /// </summary>
+        /// <param name="defaultLanguage">Language to use if the project has neither the saved nor the system language</param>
+        /// <returns>the current language after the switch</returns>
+        public static Language LoadSavedOrSystemLanguage(Language defaultLanguage=Language.English)
+        {
+            var savedCode = PlayerPrefs.GetString(SAVED_LANGUAGE_PREF, "");
+            var savedLanguage = LanguageTools.LanguageFromIsoCode(savedCode);
+
+            // `LanguageFromIsoCode` returns the first language for an unknown code, so make sure the code really matches.
+            var isSavedLanguageValid = LanguageTools.IsoCodeFromLanguage(savedLanguage) == savedCode;
+
+            if (!isSavedLanguageValid || !SetCurrentLanguage(savedLanguage))
+            {
+                var systemLanguage = LanguageTools.LanguageFromSystemLanguage(Application.systemLanguage);
+                if (!SetCurrentLanguage(systemLanguage)) SetCurrentLanguage(defaultLanguage);
+            }
+
+            return currentLanguage;
+        }
 
         /// <summary>
         /// Returns the count of languages that currently exist in the project

@@ -20,16 +20,23 @@ string text3 = Localizator.GetStringWithCurrentLanguage("menu_play");
 
 // A specific language, regardless of the current one.
 string turkish = Localizator.GetStringWithLanguage("menu_play", Language.Turkish);
+
+// Your own text when the key has no value.
+string itemName = Localizator.GetStringOrDefault("item_sword", "Sword");
 ```
 
 The `<line_break>` markers in the files become real line breaks in the returned text, and surrounding whitespace is trimmed.
 
-Values work well as format strings:
+### Values with placeholders
+
+`GetFormattedString` replaces `{0}`, `{1}` and so on with your arguments:
 
 ```csharp
-// "score_label" = "Score: {0}"
-scoreText.text = string.Format(Localizator.GetString("score_label"), score);
+// "score_label" = "Score: {0:N0}"
+scoreText.text = Localizator.GetFormattedString("score_label", 1500);   // "Score: 1,500"
 ```
+
+Numbers and dates are written the way the current language writes them, so the same line shows `1.500` in Turkish. If a translation has a broken placeholder, the text is returned as it is instead of throwing an error.
 
 ## Languages
 
@@ -40,6 +47,17 @@ int count = Localizator.GetLanguageCount();
 
 // Returns false, and changes nothing, if the language has no file.
 bool changed = Localizator.SetCurrentLanguage(Language.Spanish);
+```
+
+### Remembering the language
+
+```csharp
+// When the player picks a language.
+Localizator.SetCurrentLanguage(Language.Spanish);
+Localizator.SaveCurrentLanguage();
+
+// When the game starts: the saved language, then the system language, then the default one.
+Localizator.LoadSavedOrSystemLanguage(Language.English);
 ```
 
 ### Reacting to language changes
@@ -73,6 +91,9 @@ foreach (var language in Localizator.GetAvailableLanguages())
 string code = LanguageTools.IsoCodeFromLanguage(Language.Turkish);    // "tr"
 Language lang = LanguageTools.LanguageFromIsoCode("de");              // Language.German
 Language system = LanguageTools.LanguageFromSystemLanguage(Application.systemLanguage);
+
+// For writing dates or changing letter case in a language.
+CultureInfo culture = LanguageTools.CultureFromLanguage(Language.Turkish);
 ```
 
 The `Language` enum has every ISO 639-1 language, plus `ChineseSimplified` (file code `zh_simplified`) and `Unknown`.
@@ -85,8 +106,8 @@ These methods change the localization files. They save to disk only in the edito
 | --- | --- |
 | `AddKey(key)` | Adds an empty key to every language. Returns `false` if it already exists. |
 | `RemoveKey(key)` | Removes a key from every language. The built-in keys can't be removed. |
-| `RenameKey(key, newName)` | Renames a key. |
-| `AddLocalizedValue(key, value, language)` | Sets one value. |
+| `RenameKey(key, newName)` | Renames a key. Returns `false` if the new name is in use. The built-in keys can't be renamed. |
+| `AddLocalizedValue(key, value, language)` | Sets one value. Adds the key if it doesn't exist. |
 | `AddLocalizedValues(key, values, languages)` | Sets several values for one key. The two arrays must be the same length. |
 | `AddLanguage(language)`, `RemoveLanguage(language)` | Adds a language (and creates its file) or removes it. `RemoveLanguage` doesn't delete the file. |
 | `DoesContainKey(key)` | Whether a key exists. |

@@ -31,6 +31,7 @@ After importing:
 
 1. Delete or move the `.csv` file out of `Resources`, so it isn't included in your build.
 2. Select **Refresh** in the [Key Browser](editor-tools/key-browser.md).
+3. Run the [Translation Check](editor-tools/translation-check.md) to find lost tags and placeholders.
 
 ## Things to know
 

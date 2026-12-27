@@ -19,6 +19,7 @@ namespace Espale.Localization
         
         private TextMeshProUGUI textTMP;
         private Text text;
+        private object[] arguments;
 
         private void Awake()
         {
@@ -33,6 +34,17 @@ namespace Espale.Localization
         }
 
         private void OnDisable() => Localizator.OnLanguageChange -= UpdateLanguage;
+
+        /// <summary>
+        /// Sets the values to put in the <c>{0}</c>, <c>{1}</c>... placeholders of the localized text and updates the text. They
+        /// are kept when the language changes, but not saved with the scene.
+        /// </summary>
+        /// <param name="args">Values to put in the placeholders, call it without any to show the text as it is.</param>
+        public void SetArguments(params object[] args)
+        {
+            arguments = args;
+            UpdateLanguage();
+        }
 
         /// <summary>
         /// Forces an update for the text. No need for manuel activation as it listens to <c>Localizator.OnLanguageChange</c>
@@ -53,7 +65,7 @@ namespace Espale.Localization
             var localizedText = useFallBackLanguage
                 ? Localizator.GetString(key, fallbackLanguage, displayErrorMessage)
                 : Localizator.GetStringWithCurrentLanguage(key, displayErrorMessage);
-            var content = prefix + localizedText + suffix;
+            var content = prefix + Localizator.Format(localizedText, arguments) + suffix;
             
             if (text) text.text = content;
             if (textTMP) textTMP.text = content;

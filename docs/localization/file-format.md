@@ -41,5 +41,6 @@ Because values are matched to keys by line number, a merge must keep `_keys.txt`
 1. Resolve `_keys.txt` first.
 2. Resolve each language file so its lines match the new key order.
 3. Open the [Key Browser](editor-tools/key-browser.md), select **Refresh** and check for missing values.
+4. Run the [Translation Check](editor-tools/translation-check.md) to find shifted lines.
 
 If a merge gets messy, exporting both sides to CSV and comparing the sheets is often easier.

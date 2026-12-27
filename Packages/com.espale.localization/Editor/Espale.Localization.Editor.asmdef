@@ -2,6 +2,7 @@
     "name": "Espale.Localization.Editor",
     "rootNamespace": "",
     "references": [
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
         "GUID:bcbac75eae73746419f33fced751b28d",
         "GUID:8bffc093f6ff49e44accdd8f569059cf",
         "GUID:65f4892b071d5744f91c536fbe109232"

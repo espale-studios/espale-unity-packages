@@ -15,6 +15,16 @@ namespace Espale.Localization.Backend
             window.Show();
         }
 
+        /// <summary>
+        /// Opens the Key Editor window with the given key.
+        /// </summary>
+        /// <param name="keyToEdit">key to edit</param>
+        public static void OpenKey(string keyToEdit)
+        {
+            key = keyToEdit;
+            GetWindow<KeyEditor>(false, "Key Editor", true).Show();
+        }
+
         public static string key = "";
         public string keyLastValue;
         public string[] values;
@@ -101,10 +111,8 @@ namespace Espale.Localization.Backend
                 var canRename = !Localizator.DoesContainKey(newName.Trim()) && !string.IsNullOrWhiteSpace(newName.Trim());
                 if (GUILayout.Button("Rename Key", GUILayout.Width(position.width * .5f)))
                 {
-                    if (canRename)
+                    if (canRename && Localizator.RenameKey(key, newName.Trim()))
                     {
-                        Localizator.RenameKey(key, newName.Trim());
-
                         key = newName.Trim();
                         newName = "";
                         RefreshKeyBrowser();

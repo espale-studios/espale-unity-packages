@@ -5,6 +5,7 @@
 - Editor windows to browse, search, add, rename and remove keys and languages.
 - A `TextLocalizer` component that updates `Text` and TextMeshPro UI labels whenever the language changes.
 - A `[LocalizedKey]` attribute that turns any `string` field into a key picker with suggestions.
+- A check window that finds shifted lines, lost tags and placeholders, and characters missing from your fonts.
 - Plain text files that work well with version control, plus Python scripts to export everything to a CSV for translators and import it back.
 - Every language in ISO 639-1, plus Simplified Chinese.
 
@@ -33,7 +34,7 @@ Localizator.SetCurrentLanguage(Language.Turkish);
 ## Next steps
 
 1. [Setup and first key](getting-started.md): where the files live and how to add your first text.
-2. [Editor tools](editor-tools/index.md): the Key Browser, Key Editor and Language Manager windows.
+2. [Editor tools](editor-tools/index.md): the Key Browser, Key Editor, Language Manager and Translation Check windows.
 3. [Text Localizer component](text-localizer.md): localize UI text without code.
 4. [Scripting](scripting.md): the `Localizator` API, language switching and the system language.
 5. [Translating with CSV](csv-workflow.md): hand a spreadsheet to translators.

@@ -21,5 +21,12 @@ localizer.key = "menu_continue";
 localizer.UpdateLanguage();
 ```
 
+If the value has placeholders such as `{0}`, set what goes in them. They are kept when the language changes:
+
+```csharp
+// "score_label" = "Score: {0}"
+localizer.SetArguments(score);
+```
+
 > [!NOTE]
 > `TextLocalizer` looks for `TextMeshProUGUI`, the UI version of TextMeshPro. For 3D world-space TextMeshPro text, set the text from code with `Localizator.GetString`.

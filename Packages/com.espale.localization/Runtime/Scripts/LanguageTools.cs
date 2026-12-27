@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using UnityEngine;
 
@@ -24,6 +26,26 @@ namespace Espale.Localization
         public static Language LanguageFromIsoCode(string isoCode)
         {
             return languageToIsoCodeMap.FirstOrDefault(pair => pair.Value == isoCode.ToLower()).Key;
+        }
+
+        /// <summary>
+        /// Returns the culture of the given language, for writing numbers and dates or changing letter case in that language.
+        /// </summary>
+        /// <param name="lang">language to get the culture of.</param>
+        /// <returns>culture of the language, <c>CultureInfo.InvariantCulture</c> if the system doesn't know the language.</returns>
+        public static CultureInfo CultureFromLanguage(Language lang)
+        {
+            if (lang == Language.Unknown) return CultureInfo.InvariantCulture;
+
+            try
+            {
+                // The code of Simplified Chinese in this package is not a culture name.
+                return CultureInfo.GetCultureInfo(lang == Language.ChineseSimplified ? "zh-Hans" : IsoCodeFromLanguage(lang));
+            }
+            catch (CultureNotFoundException)
+            {
+                return CultureInfo.InvariantCulture;
+            }
         }
 
         /// <summary>
