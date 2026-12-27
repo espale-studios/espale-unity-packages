@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-27
+
+### Added
+
+- `LoadingScreen` can be subclassed. Override `Cover`, `LoadScene`, `WaitUntilReady`, `Uncover` and the other steps to replace a part of it, and put the subclass on the `Custom Loading Screen` prefab.
+- Added `LoadingScreen.Load` overloads with a callback that runs once the screen covers everything, for example to save the game. If the callback throws an exception, the old scene is shown again.
+- Added `LoadingScreen.CoverStart`, which covers the first scene of the game until it's ready.
+- Added `UILayerManager.Clear`, which forgets every layer without hiding them.
+
+### Changed
+
+- The canvas and the canvas group of `LoadingScreen` are optional.
+- `LoadingScreen.Load` logs an error and does nothing if the scene isn't in the Build Settings. It used to fade in and out first.
+
+### Fixed
+
+- `LoadingScreen` no longer stays on, invisible, after a scene is loaded. It kept blocking the clicks on the UI below it.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added

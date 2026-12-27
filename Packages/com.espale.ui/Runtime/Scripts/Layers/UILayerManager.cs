@@ -103,6 +103,13 @@ namespace Espale.UI.Layers
             AdjustInteractivites();
         }
 
+        /// <summary>
+        /// Forgets every layer without hiding them, so no animation or sound plays. For layers that are about to be destroyed
+        /// with their scene: call it right before the next scene opens, so that its first layer doesn't close them one by one.
+        /// A layer that is kept between scenes is forgotten too, focus it again if it should stay open.
+        /// </summary>
+        public static void Clear() => activeLayers.Clear();
+
         // The stack is static, so it outlives the scenes and, when domain reload is turned off, the play mode.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Initialize()

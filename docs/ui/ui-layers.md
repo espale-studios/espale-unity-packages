@@ -65,6 +65,19 @@ When the top layer is closed, the next layer down gets focus again.
 
 Layers that are destroyed with their scene are removed from the stack, so you don't need to close them before loading another scene. If a layer is kept between scenes and the focused layer above it is destroyed, it gets the focus again.
 
+That happens after the new scene has loaded. If the new scene has a default active layer, that layer closes the old ones first, with their animations and sounds. To prevent it, forget them right before the scene opens:
+
+```csharp
+var loading = SceneManager.LoadSceneAsync("Level 2");
+loading.allowSceneActivation = false;
+while (loading.progress < .9f) yield return null; // Unity stops here until the scene may open.
+
+UILayerManager.Clear();
+loading.allowSceneActivation = true;
+```
+
+`Clear` doesn't hide the layers. It also forgets a layer that is kept between scenes, so focus that one again if it should stay open.
+
 ```csharp
 // A typical Back button handler for gamepads
 void OnCancel() => UILayerManager.HideTopLayer();
