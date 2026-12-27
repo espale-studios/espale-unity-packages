@@ -73,13 +73,16 @@ Shader "Hidden/Espale/Selection Outline"
             #pragma vertex OutlineVert
             #pragma fragment OutlineFrag
 
-            #define MAX_OUTLINES 32 // Keep in sync with SelectionOutline.MAX_OUTLINES.
+            #define MAX_OUTLINES 64 // Keep in sync with SelectionOutline.MAX_OUTLINES.
             #define MAX_RADIUS 8
 
             // Same size as the color target, so pixel coordinates line up without flipping anything.
             TEXTURE2D(_EspaleOutlineMask);
             float4 _EspaleOutlineMaskSize; // width, height
-            float4 _EspaleOutlineColors[MAX_OUTLINES];
+            float4 _EspaleOutlineColors64[MAX_OUTLINES];
+            float _EspaleOutlineDashed64[MAX_OUTLINES]; // 1 for a dashed line
+            float _EspaleOutlineDashLength; // in pixels at 1080p
+            float _EspaleOutlinePixelScale; // height of the color target / 1080
             float _EspaleOutlineWidth; // in pixels of the color target
 
             struct OutlineVaryings
@@ -134,7 +137,15 @@ Shader "Hidden/Espale/Selection Outline"
                 if (bestDistSq > 1e4) discard;
 
                 int index = clamp((int)round(bestValue * 255.0) - 1, 0, MAX_OUTLINES - 1);
-                half4 color = _EspaleOutlineColors[index];
+                half4 color = _EspaleOutlineColors64[index];
+
+                // A checkerboard on the screen cuts the line into dashes, whichever way it runs.
+                if (_EspaleOutlineDashed64[index] > 0.5)
+                {
+                    float dash = max(2.0, _EspaleOutlineDashLength * _EspaleOutlinePixelScale);
+                    int2 cell = (int2)floor(input.positionCS.xy / dash);
+                    if (((cell.x + cell.y) & 1) != 0) discard;
+                }
 
                 // Soft outer edge, one pixel wide.
                 color.a *= saturate(_EspaleOutlineWidth + 0.5 - sqrt(bestDistSq));

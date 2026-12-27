@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-27
+
+### Added
+
+- Added `OutlineHandle.CollectRenderers`, and a `SelectionOutline.Add` overload that takes it, for outlining objects whose parts change every frame.
+- Added dashed outlines with `OutlineHandle.Dashed` and `SelectionOutline.DashLength`.
+- Added `OutlineHandle.Overlay` and `OutlineHandle.OverlayAmount`, which draw the visible surfaces of an outlined object once more with a material of your own.
+- Added `SelectionOutline.BeforeOutlines` for drawing your own render passes under the lines, and `SelectionOutline.AlwaysDrawMask` for passes that read the outline mask while nothing is outlined.
+- Documented the `_EspaleOutlineMask` and `_EspaleOutlineMaskSize` shader globals.
+
+### Changed
+
+- Up to 64 outlines are drawn at once instead of 32.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added
