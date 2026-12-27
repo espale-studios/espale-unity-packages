@@ -15,6 +15,7 @@ Each menu is a <xref:Espale.UI.Layers.UILayer>, and the static <xref:Espale.UI.L
 | **Layer Order** | Where the layer sits in the stack. `1` is the bottom. A HUD could be `1`, the pause menu `2` and its popups `3`. It's also used as the canvas's sorting order. |
 | **Default Active Layer** | Focus this layer when the scene starts. Turn it on for at most one layer per scene; the editor logs an error if more than one has it. |
 | **Block Layers Below** | While this layer is open, the layers below it can't be clicked or selected. Turn it off for overlays that should let the player keep using the menu underneath. |
+| **Hide While Asleep** | Hide this layer while a layer above it has the focus, and show it again afterwards. Off by default. |
 | **Default Selectable** | The button or other `Selectable` to select when the layer gets focus, so gamepad and keyboard navigation start in the right place. |
 
 Layers that aren't the default active layer are hidden when the scene starts.
@@ -26,7 +27,7 @@ A layer is always in one of three <xref:Espale.UI.Layers.UILayer.UILayerState> s
 | State | Visible | Interactable |
 | --- | --- | --- |
 | `Inactive` | No | No |
-| `Sleep` | Yes | Only if no layer above blocks it |
+| `Sleep` | Yes, unless **Hide While Asleep** is on | Only if no layer above blocks it |
 | `Focused` | Yes | Yes |
 
 ## Opening and closing layers
@@ -59,6 +60,10 @@ When you focus a layer with order *N*:
 - If layers above *N* are open, they're all closed first.
 
 When the top layer is closed, the next layer down gets focus again.
+
+### Changing scenes
+
+Layers that are destroyed with their scene are removed from the stack, so you don't need to close them before loading another scene. If a layer is kept between scenes and the focused layer above it is destroyed, it gets the focus again.
 
 ```csharp
 // A typical Back button handler for gamepads
@@ -100,4 +105,4 @@ public class FadingUILayer : UILayer
 ```
 
 > [!NOTE]
-> `UILayer` uses `Awake` and `Update`. If your subclass needs them, hide them with `new` and call `base.Awake()` or `base.Update()` first.
+> `UILayer` uses `Awake` and `Update`. If your subclass needs `Awake`, override it and call `base.Awake()` first. `Update` isn't virtual, so hide it with `new` and call `base.Update()` first.

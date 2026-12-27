@@ -96,6 +96,8 @@ Contains useful UI components and tools.
 - Useful UI Prefabs for Displaying the version and FPS.
 - Progress Bars
 - Input Prompt Visualizers
+- Loading screen, tooltips, credits roll and hold-to-confirm button.
+- Clickable and curved texts.
 
 #### Installation
 

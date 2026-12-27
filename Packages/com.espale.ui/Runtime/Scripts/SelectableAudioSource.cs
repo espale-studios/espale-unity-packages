@@ -1,4 +1,4 @@
-using Espale.Utilities;
+using Espale.Utilities.Audio;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -10,9 +10,9 @@ namespace Espale.UI
     public class SelectableAudioSource : MonoBehaviour, ISelectHandler, IPointerClickHandler, IPointerEnterHandler, ISubmitHandler
     {
         [Header("Audio")] 
-        public AudioUtilities.AudioData highlightedAudioData;
-        public AudioUtilities.AudioData selectedAudioData;
-        public AudioUtilities.AudioData pressedAudioData;
+        public AudioHelpers.AudioData highlightedAudioData;
+        public AudioHelpers.AudioData selectedAudioData;
+        public AudioHelpers.AudioData pressedAudioData;
         [Space]
         public AudioMixerGroup mixerGroup;
         

@@ -14,6 +14,9 @@ namespace Espale.UI.Editor
         
         [MenuItem("Espale Studios/UI/Widgets/Toggle", priority=11), MenuItem("GameObject/Espale UI/Widgets/Toggle", priority=51)]
         public static void AddToggle() => InstantiateObject("Espale Toggle", "Espale Toggle");
+        
+        [MenuItem("Espale Studios/UI/Widgets/Hold Button", priority=11), MenuItem("GameObject/Espale UI/Widgets/Hold Button", priority=52)]
+        public static void AddHoldButton() => InstantiateObject("Espale Hold Button", "Espale Hold Button");
 #endregion
 
 #region Section 2
@@ -40,6 +43,12 @@ namespace Espale.UI.Editor
         
         [MenuItem("Espale Studios/UI/Widgets/Version Displayer", priority=22), MenuItem("GameObject/Espale UI/Widgets/Version Displayer", priority=92)]
         public static void AddVersionDisplayer() => InstantiateObject("Version Displayer", "Version Displayer");
+        
+        [MenuItem("Espale Studios/UI/Widgets/Tooltip", priority=22), MenuItem("GameObject/Espale UI/Widgets/Tooltip", priority=93)]
+        public static void AddTooltip() => InstantiateObject("Espale Tooltip", "Tooltip");
+        
+        [MenuItem("Espale Studios/UI/Widgets/Credits Roll", priority=22), MenuItem("GameObject/Espale UI/Widgets/Credits Roll", priority=94)]
+        public static void AddCreditsRoll() => InstantiateObject("Espale Credits Roll", "Credits Roll");
 #endregion 
 
         private static void InstantiateObject(string resourceName, string name)

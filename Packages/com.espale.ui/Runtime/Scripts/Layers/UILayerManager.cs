@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Espale.UI.Layers
 {
@@ -98,6 +99,45 @@ namespace Espale.UI.Layers
             // If there is a layer left, focus it.
             if (activeLayers.Count > 0)
                 SwitchState(activeLayers.Peek(), UILayer.UILayerState.Focused);
+
+            AdjustInteractivites();
+        }
+
+        // The stack is static, so it outlives the scenes and, when domain reload is turned off, the play mode.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Initialize()
+        {
+            activeLayers.Clear();
+
+            SceneManager.sceneUnloaded -= OnSceneUnloaded;
+            SceneManager.sceneUnloaded += OnSceneUnloaded;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private static void OnSceneUnloaded(Scene scene) => RemoveDestroyedLayers();
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => RemoveDestroyedLayers();
+
+        /// <summary>
+        /// Removes the layers that got destroyed with their scene. If the focused layer was one of them, focuses the top layer
+        /// of the ones left (such as a layer that is kept between scenes).
+        /// </summary>
+        private static void RemoveDestroyedLayers()
+        {
+            // Gaps in the stack are actual nulls, destroyed layers are only equal to null.
+            if (!activeLayers.Any(l => l is not null && !l)) return;
+
+            var layers = activeLayers.ToArray(); // The first one is the top layer.
+            var topIndex = System.Array.FindIndex(layers, l => l);
+
+            activeLayers.Clear();
+            if (topIndex < 0) return;
+
+            // Keep the gaps below the top layer, as the place of a layer in the stack is its order.
+            for (var i = layers.Length - 1; i >= topIndex; i--)
+                activeLayers.Push(layers[i] ? layers[i] : null);
+
+            if (topIndex > 0) SwitchState(activeLayers.Peek(), UILayer.UILayerState.Focused);
 
             AdjustInteractivites();
         }

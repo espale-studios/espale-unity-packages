@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-27
+
+### Added
+
+- Added `LoadingScreen`, which loads scenes behind a fade without any scene setup.
+- Added `TooltipTarget` and `TooltipView` for tooltips.
+- Added `CreditsRoll` for rolling credits.
+- Added `HoldButton`, a button that has to be held down to confirm.
+- Added `HyperLink` for clickable words in a text.
+- Added `CurvedText` for bending a text along an arc.
+- Added the "hide while asleep" option to `UILayer`, off by default.
+
+### Changed
+
+- The package now needs `com.espale.utilities` 1.3.0.
+- `UILayer.Awake` is now virtual. Classes that hide it with `new` keep working.
+
+### Fixed
+
+- Fixed destroyed UI Layers staying in the `UILayerManager` stack after a scene change. If the focused layer is destroyed with its scene, the top layer of the ones left gets the focus.
+- Fixed the UI Layer stack being kept between play modes when domain reload is turned off.
+- Removed the leftover `Graph` prefab, which had missing scripts and caused warnings in builds.
+- Fixed the documentation and repository links of the package.
+
 ## [1.1.2] - 2026-08-19
 
 ### Fixed

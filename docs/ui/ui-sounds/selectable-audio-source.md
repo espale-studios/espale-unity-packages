@@ -9,6 +9,6 @@ Add <xref:Espale.UI.SelectableAudioSource> to any `Selectable` (a button, toggle
 | **Pressed Audio Data** | The element is clicked or submitted. |
 | **Mixer Group** | Optional `AudioMixerGroup` to route the sounds through, such as a UI or SFX group. |
 
-Each audio data field is an `AudioUtilities.AudioData` from [Utilities](../../utilities/helpers/audio-utilities.md): a clip and a volume. Leave a clip empty to play nothing for that event. Nothing plays while the element isn't interactable.
+Each audio data field is an `AudioHelpers.AudioData` from [Utilities](../../utilities/audio/audio-helpers.md): a clip and a volume. Leave a clip empty to play nothing for that event. Nothing plays while the element isn't interactable.
 
 The package includes click and whoosh sounds in `Runtime/UI SFXs` that you can use or replace.

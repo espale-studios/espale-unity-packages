@@ -13,6 +13,21 @@
       href: widgets/multi-select-dropdown.md
     - name: InputVisualizer
       href: widgets/input-visualizer.md
+    - name: HoldButton
+      href: widgets/hold-button.md
+- name: LoadingScreen
+  href: loading-screen.md
+- name: CreditsRoll
+  href: credits-roll.md
+- name: Tooltips
+  href: tooltips.md
+- name: Text effects
+  href: text/index.md
+  items:
+    - name: HyperLink
+      href: text/hyper-link.md
+    - name: CurvedText
+      href: text/curved-text.md
 - name: Auto scrolling
   href: auto-scrolling/index.md
   items:

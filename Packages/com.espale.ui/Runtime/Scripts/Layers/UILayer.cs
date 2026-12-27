@@ -16,6 +16,9 @@ namespace Espale.UI.Layers
                  " one UI Layer with this parameter set to true will cause an error")]
         public bool defaultActiveLayer = false;
         public bool blockLayersBelow = true;
+        [Tooltip("If set to true, the layer is hidden while another layer above it is focused, and shown again when it gets the" +
+                 " focus back. Otherwise, it stays visible.")]
+        public bool hideWhileAsleep = false;
         [Tooltip("This widget will be selected when this layer gets focused.")]
         public Selectable defaultSelectable;
 
@@ -23,11 +26,16 @@ namespace Espale.UI.Layers
 
         private bool defaultInteractable;
         private bool defaultBlocksRaycasts;
+        private bool isVisible;
 
         protected CanvasGroup canvasGroup;
         protected Canvas canvas;
 
-        protected void Awake()
+        /// <summary>
+        /// Prepares the layer, then focuses or hides it depending on <see cref="defaultActiveLayer"/>. Call
+        /// <c>base.Awake()</c> when overriding it.
+        /// </summary>
+        protected virtual void Awake()
         {
             canvasGroup = GetComponent<CanvasGroup>();
             canvas = GetComponentInParent<Canvas>();
@@ -83,19 +91,21 @@ namespace Espale.UI.Layers
             switch (state)
             {
                 case UILayerState.Inactive:
-                    if (changeVisibility) ChangeVisibility(false);
+                    // A layer that was hidden while asleep is already hidden, don't play its animation again.
+                    if (changeVisibility && (isVisible || ignoreStateChangeChecks || !hideWhileAsleep)) SetVisibility(false);
                     
                     canvasGroup.interactable = !blockedFromAbove;
                     canvasGroup.blocksRaycasts = !blockedFromAbove;
                     break;
                 case UILayerState.Sleep:
-                    if (changeVisibility) ChangeVisibility(true);
+                    if (changeVisibility) SetVisibility(!hideWhileAsleep);
                     
-                    canvasGroup.interactable = !blockedFromAbove;
-                    canvasGroup.blocksRaycasts = !blockedFromAbove;
+                    // A hidden layer must not be clickable, even if the layers above don't block it.
+                    canvasGroup.interactable = !blockedFromAbove && (isVisible || !hideWhileAsleep);
+                    canvasGroup.blocksRaycasts = !blockedFromAbove && (isVisible || !hideWhileAsleep);
                     break;
                 case UILayerState.Focused:
-                    if (changeVisibility) ChangeVisibility(true);
+                    if (changeVisibility) SetVisibility(true);
                     
                     canvasGroup.interactable = defaultInteractable;
                     canvasGroup.blocksRaycasts = defaultBlocksRaycasts;
@@ -103,6 +113,12 @@ namespace Espale.UI.Layers
                     if (defaultSelectable) defaultSelectable.Select();
                     break;
             }
+        }
+
+        private void SetVisibility(bool visible)
+        {
+            isVisible = visible;
+            ChangeVisibility(visible);
         }
 
         /// <summary>
@@ -115,7 +131,8 @@ namespace Espale.UI.Layers
             /// </summary>
             Inactive = 0,
             /// <summary>
-            /// The layer is in sleep mode, meaning that it may be visible but it's not interactable and not the primary focus.
+            /// The layer is in sleep mode, meaning that it's not the primary focus. It stays visible unless
+            /// <see cref="hideWhileAsleep"/> is set, and it's interactable only if no layer above blocks it.
             /// </summary>
             Sleep = 1,
             /// <summary>
