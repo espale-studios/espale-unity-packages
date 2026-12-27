@@ -34,6 +34,12 @@ namespace Espale.Utilities.Audio
         /// <param name="scale">Multiplies the sound's own volume.</param>
         public void SetVolume(float scale) => AudioManager.SetVolume(this, scale);
 
+        /// <summary>
+        /// Pans the sound while it plays. Only for sounds without a position, the others are panned by where they are.
+        /// </summary>
+        /// <param name="pan">From -1 (left) to 1 (right).</param>
+        public void SetPan(float pan) => AudioManager.SetPan(this, pan);
+
         /// <inheritdoc/>
         public bool Equals(AudioHandle other) => id == other.id;
         /// <inheritdoc/>

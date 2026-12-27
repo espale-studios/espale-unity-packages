@@ -32,7 +32,7 @@ namespace Espale.Utilities.Audio
         [Header("Pool")]
         [Tooltip("Audio sources made up front. More are made when they are all in use.")]
         [SerializeField, Min(0)] private int initialPoolSize = 12;
-        [Tooltip("At most this many sounds play at once. A new one past it is skipped.")]
+        [Tooltip("At most this many sounds play at once. A new one past it is skipped. Channels can opt out of it.")]
         [SerializeField, Min(1)] private int maxVoices = 32;
 
         [Header("Screen Panning")]
@@ -175,11 +175,13 @@ namespace Espale.Utilities.Audio
         /// <param name="channel">How it plays. <c>null</c> uses <see cref="DefaultChannel"/>.</param>
         /// <param name="volume">How loud it is, between 0 and 1.</param>
         /// <param name="pitch">The clip's pitch, 1 keeps it as it is.</param>
+        /// <param name="loop">Whether it repeats until it is stopped.</param>
         /// <returns>A handle to the sound, or <see cref="AudioHandle.None"/> if the voice limit was reached.</returns>
-        public static AudioHandle PlayClip(AudioClip clip, AudioChannel channel = null, float volume = 1f, float pitch = 1f)
+        public static AudioHandle PlayClip(AudioClip clip, AudioChannel channel = null, float volume = 1f, float pitch = 1f,
+            bool loop = false)
         {
             var manager = GetInstance();
-            return manager ? manager.StartVoice(clip, channel, false, null, default, false, pitch, volume, 0f)
+            return manager ? manager.StartVoice(clip, channel, false, null, default, loop, pitch, volume, 0f)
                 : AudioHandle.None;
         }
 
@@ -214,6 +216,15 @@ namespace Espale.Utilities.Audio
             voice.volumeScale = Mathf.Max(0f, scale);
             // Right away, so a sound that starts quiet doesn't play its first moments at full volume.
             if (voice.source) instance.UpdateSource(voice);
+        }
+
+        internal static void SetPan(AudioHandle handle, float pan)
+        {
+            var voice = FindVoice(handle);
+            if (voice == null || voice.hasPosition || !voice.source) return;
+
+            // Nothing else pans a sound without a position, so it stays until the source is used for another sound.
+            voice.source.panStereo = Mathf.Clamp(pan, -1f, 1f);
         }
 
         #endregion
@@ -343,9 +354,11 @@ namespace Espale.Utilities.Audio
         private AudioHandle StartVoice(AudioClip clip, AudioChannel channel, bool hasPosition, Transform target,
             Vector3 position, bool loop, float pitch, float voiceVolume, float delay)
         {
-            if (!clip || voices.Count >= maxVoices) return AudioHandle.None;
+            if (!clip) return AudioHandle.None;
 
             channel ??= defaultChannel;
+            if (!channel.ignoreVoiceLimit && CountLimitedVoices() >= maxVoices) return AudioHandle.None;
+
             var source = GetFreeSource();
             var voice = new Voice
             {
@@ -380,6 +393,14 @@ namespace Espale.Utilities.Audio
             voices.Add(voice);
             UpdateHold(voice);
             return new AudioHandle(voice.id);
+        }
+
+        private int CountLimitedVoices()
+        {
+            var count = 0;
+            foreach (var voice in voices)
+                if (!voice.channel.ignoreVoiceLimit) count++;
+            return count;
         }
 
         private AudioSource CreateSource()

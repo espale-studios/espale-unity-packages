@@ -24,7 +24,7 @@ Add a clip or two to **Open Sound** in the Inspector and call `Open()`. The <xre
 | --- | --- |
 | [Sound](sounds.md) | The data of a sound: its clips, volume, random pitch range and cooldown. |
 | [AudioManager](sounds.md#playing-a-sound) | Plays sounds from a pool of audio sources. |
-| [AudioHandle](sounds.md#stopping-and-fading) | Stops, fades out or changes the volume of a sound that is playing. |
+| [AudioHandle](sounds.md#stopping-and-fading) | Stops, fades out, pans or changes the volume of a sound that is playing. |
 | [AudioChannel](channels.md) | The mixer group, volume, pausing and placement that a kind of sound shares. |
 | [MusicPlayer](music-player.md) | Plays `MusicTrack`s with crossfades, intros and loops. |
 

@@ -32,6 +32,7 @@ AudioManager.PlayOn(engineSound, car.transform, loop: true);
 
 // A single clip, with no Sound.
 AudioManager.PlayClip(clip, volume: .5f);
+AudioManager.PlayClip(rainClip, ambienceChannel, loop: true);
 ```
 
 `Play`, `PlayAt` and `PlayOn` share these optional parameters:
@@ -63,6 +64,20 @@ private void Update() => engine.SetVolume(speed / maxSpeed);
 private void OnDisable() => engine.Stop(fadeOut: .3f);
 ```
 
+`SetPan` moves a sound that has no position to the left (-1) or the right (1), for example one loop that stands for many objects on the screen. Sounds with a position ignore it, they are panned by where they are.
+
+```csharp
+private AudioHandle water;
+
+private void Start() => water = AudioManager.PlayClip(waterClip, ambienceChannel, loop: true);
+
+private void Update()
+{
+    water.SetVolume(loudness);
+    water.SetPan(side);
+}
+```
+
 `AudioManager.StopAll()` stops every sound. Pass a channel to stop only that channel's sounds, for example when a level ends:
 
 ```csharp
@@ -80,5 +95,5 @@ To change the defaults, add the **Espale Studios > Audio > Audio Manager** compo
 | **Volume** | 1 | Scales every sound. Also available as `AudioManager.Volume`. |
 | **Default Channel** | | The channel of sounds played without one. Also available as `AudioManager.DefaultChannel`. |
 | **Initial Pool Size** | 12 | Audio sources made up front. More are made when they are all in use. |
-| **Max Voices** | 32 | At most this many sounds play at once. A new one past it is skipped. |
+| **Max Voices** | 32 | At most this many sounds play at once. A new one past it is skipped. Channels with [`ignoreVoiceLimit`](channels.md#loops-in-the-background) are not counted. |
 | **Screen Pan Amount** | 0.4 | How far left or right a sound is panned at the screen's edges. 0 keeps it centered. |

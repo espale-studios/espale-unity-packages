@@ -14,6 +14,7 @@ AudioManager.PlayAt(explosionSound, position, effectsChannel);
 | `pause` | What pauses the sounds, see [Pausing](#pausing). |
 | `placement` | How sounds with a position play, see [Placement](#placement). |
 | `minDistance`, `maxDistance` | The falloff distances of 3D sounds. |
+| `ignoreVoiceLimit` | The sounds always play, see [Loops in the background](#loops-in-the-background). |
 | `pitch` | Set from code. Pitch on top of each sound's own. |
 | `gainAt` | Set from code. How loud a sound is at a position, see [Volume by position](#volume-by-position). |
 
@@ -54,3 +55,9 @@ Set `gainAt` to decide yourself how loud a sound is at a position, for example t
 ```csharp
 effectsChannel.gainAt = position => currentRoom.Contains(position) ? 1f : .2f;
 ```
+
+## Loops in the background
+
+The manager plays a limited number of sounds at once, and skips new ones past it. Turn on `ignoreVoiceLimit` for the channel of long loops, such as wind or rain. They then always start, and don't take the place of short sounds.
+
+Use it for a few loops only. Unity has a limit of its own, **Max Real Voices** in **Project Settings > Audio**, past which the quietest sounds can't be heard.

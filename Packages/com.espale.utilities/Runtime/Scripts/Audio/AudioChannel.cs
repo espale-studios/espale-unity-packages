@@ -65,6 +65,13 @@ namespace Espale.Utilities.Audio
         [Min(0f)] public float maxDistance = 500f;
 
         /// <summary>
+        /// Whether the channel's sounds always play and don't count towards the manager's limit of sounds at once. For a few
+        /// long loops, such as the ambience, that must not be skipped or take the place of short sounds.
+        /// </summary>
+        [Tooltip("The channel's sounds always play, and don't count towards the Audio Manager's Max Voices. For a few long loops.")]
+        public bool ignoreVoiceLimit;
+
+        /// <summary>
         /// Pitch on top of each sound's own, set from code. For example, to slow the game's sounds down with the game.
         /// </summary>
         [NonSerialized] public float pitch = 1f;
