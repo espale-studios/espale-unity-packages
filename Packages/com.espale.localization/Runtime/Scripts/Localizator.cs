@@ -24,7 +24,12 @@ namespace Espale.Localization
         public const string LNG_NAME_KEY = "lng_name";
         public const string LOCALIZATION_ERROR_KEY = "lng_error";
 
-        private const string SAVED_LANGUAGE_PREF = "espale.localization.language";
+        /// <summary>
+        /// The <c>PlayerPrefs</c> key that <see cref="SaveCurrentLanguage"/> and <see cref="LoadSavedOrSystemLanguage"/> use.
+        /// Set it before calling either, for example to keep the language that an older version of your game saved. The value
+        /// is the language's ISO code, such as <c>en</c>.
+        /// </summary>
+        public static string SavedLanguageKey { get; set; } = "espale.localization.language";
 
         /// <summary>
         /// An array which consists of all the keys.
@@ -487,7 +492,7 @@ namespace Espale.Localization
         /// </summary>
         public static void SaveCurrentLanguage()
         {
-            PlayerPrefs.SetString(SAVED_LANGUAGE_PREF, LanguageTools.IsoCodeFromLanguage(currentLanguage));
+            PlayerPrefs.SetString(SavedLanguageKey, LanguageTools.IsoCodeFromLanguage(currentLanguage));
             PlayerPrefs.Save();
         }
 
@@ -500,7 +505,7 @@ namespace Espale.Localization
         /// <returns>the current language after the switch</returns>
         public static Language LoadSavedOrSystemLanguage(Language defaultLanguage=Language.English)
         {
-            var savedCode = PlayerPrefs.GetString(SAVED_LANGUAGE_PREF, "");
+            var savedCode = PlayerPrefs.GetString(SavedLanguageKey, "");
             var savedLanguage = LanguageTools.LanguageFromIsoCode(savedCode);
 
             // `LanguageFromIsoCode` returns the first language for an unknown code, so make sure the code really matches.

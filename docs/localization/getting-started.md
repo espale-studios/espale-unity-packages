@@ -69,6 +69,6 @@ Localizator.SetCurrentLanguage(Language.Turkish);
 Localizator.SaveCurrentLanguage();
 ```
 
-The language is saved in `PlayerPrefs`. If your game keeps its settings somewhere else, save the language there and call `SetCurrentLanguage` yourself.
+The language is saved in `PlayerPrefs` as its ISO code, such as `en`. If your game already saves the same code under a key of its own, set `Localizator.SavedLanguageKey` to that key before you call either method, so that players keep their language. If your game keeps its settings somewhere else, save the language there and call `SetCurrentLanguage` yourself.
 
 See [Scripting](scripting.md) for the rest of the API.

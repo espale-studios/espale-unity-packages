@@ -60,6 +60,12 @@ Localizator.SaveCurrentLanguage();
 Localizator.LoadSavedOrSystemLanguage(Language.English);
 ```
 
+Both use the `PlayerPrefs` key in `Localizator.SavedLanguageKey`. Set it before calling them to use a key of your own:
+
+```csharp
+Localizator.SavedLanguageKey = "settings.language";
+```
+
 ### Reacting to language changes
 
 ```csharp
