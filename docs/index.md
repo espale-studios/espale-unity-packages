@@ -28,7 +28,7 @@ Open-source Unity packages made by **Espale Studios** while building our own gam
   </a>
   <a class="espale-card" href="shaders/index.md">
     <strong>Shaders</strong>
-    Shader Graph shaders and sub graphs for 2D sprites: boosted lighting, glitch and pixelation.
+    Sprite shaders for lighting, glitches, glows and flashes, plus frosted glass UI, selection outlines and Shader Graph sub graphs.
     <br><code>com.espale.shaders</code>
   </a>
 </div>
@@ -53,7 +53,7 @@ Dependencies, including other Espale packages, are installed for you. See [Getti
 | [Utilities](utilities/index.md) | Input System, URP, [NaughtyAttributes](https://github.com/dbrizov/NaughtyAttributes) | [com.espale.utilities](https://openupm.com/packages/com.espale.utilities/) |
 | [Localization](localization/index.md) | Utilities, TextMeshPro | [com.espale.localization](https://openupm.com/packages/com.espale.localization/) |
 | [UI](ui/index.md) | Utilities, Localization, TextMeshPro, NaughtyAttributes | [com.espale.ui](https://openupm.com/packages/com.espale.ui/) |
-| [Shaders](shaders/index.md) | Shader Graph | [com.espale.shaders](https://openupm.com/packages/com.espale.shaders/) |
+| [Shaders](shaders/index.md) | URP, Shader Graph | [com.espale.shaders](https://openupm.com/packages/com.espale.shaders/) |
 
 OpenUPM installs these dependencies for you.
 

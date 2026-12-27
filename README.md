@@ -73,6 +73,12 @@ Contains common _shaders_ and useful _sub-shaders_
 - Sprite Glitch
 - Sprite Glitch (Pixelated)
 - Sprite Boosted Lit
+- Sprite Edge Glow
+- Sprite Color Overlay
+- Frosted Glass (UI)
+
+#### Included Effects
+- Selection Outline
 
 #### Included Sub-Shaders
 - Glitch

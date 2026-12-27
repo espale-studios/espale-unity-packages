@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- Added the `Espale/UI/Frosted Glass` shader for UI panels that blur the game behind them. The `FrostedGlass` component keeps the shared blur running while a panel is enabled, and `BackgroundBlur` or the `BackgroundBlurSettings` component change its look.
+- Added `SelectionOutline`, which draws outlines around any set of meshes, skinned meshes or sprites without changing their materials.
+- Added the `Espale/Sprite Edge Glow` shader, a lit sprite with colored edges.
+- Added the `Espale/Sprite Color Overlay` shader, a lit sprite that can be covered with a flat color, for example for damage flashes.
+- Added the `Espale.Shaders.Runtime` assembly. It is only compiled in Unity 2022.3 and 2023, not in Unity 6.
+
+### Changed
+
+- The package now depends on the Universal Render Pipeline `14.0.0`. The existing shaders already needed it to work, so projects that use them don't have to change anything.
+- The documentation and repository links in the Package Manager now point to the docs site and this repository.
+
 ## [1.0.0] - 2024-04-20
 
 The first version got released.

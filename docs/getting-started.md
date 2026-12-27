@@ -64,7 +64,7 @@ Each package ships its code in its own assembly definitions, so if your scripts 
 | Utilities | `Espale.Utilities.Runtime` | `Espale.Utilities.Editor` | `Espale.Utilities`, `Espale.Utilities.Audio`, `Espale.Utilities.Components`, `Espale.Utilities.Components.Colliders`, `Espale.Utilities.Components.Randomizers` |
 | Localization | `Espale.Localization.Runtime` | `Espale.Localization.Editor` | `Espale.Localization` |
 | UI | `Espale.UI.Runtime` | `Espale.UI.Editor` | `Espale.UI`, `Espale.UI.Layers` |
-| Shaders | (no code) | | |
+| Shaders | `Espale.Shaders.Runtime` (not in Unity 6) | | `Espale.Shaders` |
 
 ## Editor menus
 

@@ -24,6 +24,14 @@
       "memberLayout": "samePage",
       "enumSortOrder": "declaringOrder",
       "allowCompilationErrors": true
+    },
+    {
+      "src": [{ "src": "../Packages/com.espale.shaders/Runtime", "files": ["**/*.cs"] }],
+      "dest": "shaders/api",
+      "namespaceLayout": "flattened",
+      "memberLayout": "samePage",
+      "enumSortOrder": "declaringOrder",
+      "allowCompilationErrors": true
     }
   ],
   "build": {

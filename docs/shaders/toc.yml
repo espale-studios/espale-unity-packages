@@ -1,9 +1,17 @@
 - name: Overview
   href: index.md
+- name: Frosted glass
+  href: frosted-glass.md
+- name: Selection outline
+  href: selection-outline.md
 - name: Sprite Boosted Lit
   href: sprite-boosted-lit.md
 - name: Sprite Glitch
   href: sprite-glitch.md
+- name: Sprite Edge Glow
+  href: sprite-edge-glow.md
+- name: Sprite Color Overlay
+  href: sprite-color-overlay.md
 - name: Sub graphs
   href: sub-graphs/index.md
   items:
@@ -17,3 +25,5 @@
       href: sub-graphs/pixelated-screen-pos.md
 - name: Changelog
   href: changelog.md
+- name: API reference
+  href: api/toc.yml
