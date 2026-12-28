@@ -75,6 +75,7 @@ Shader "Hidden/Espale/Selection Outline"
 
             #define MAX_OUTLINES 64 // Keep in sync with SelectionOutline.MAX_OUTLINES.
             #define MAX_RADIUS 8
+            #define DASH_GAP 0.7 // Length of the gaps, compared to the dashes.
 
             // Same size as the color target, so pixel coordinates line up without flipping anything.
             TEXTURE2D(_EspaleOutlineMask);
@@ -101,6 +102,39 @@ Shader "Hidden/Espale/Selection Outline"
             {
                 if (any(pixel < 0) || any(pixel >= int2(_EspaleOutlineMaskSize.xy))) return 0;
                 return LOAD_TEXTURE2D(_EspaleOutlineMask, pixel).r;
+            }
+
+            // How much of a pixel the dashes of a line cover. Also evens out the steps in `dist`, the distance to the silhouette.
+            half GetDashes(int2 pixel, float value, inout float dist)
+            {
+                // How much of a circle around the pixel the silhouette fills, and on which side.
+                int radius = min((int)ceil(_EspaleOutlineWidth), MAX_RADIUS) + 3;
+                float2 side = 0;
+                float filled = 0;
+                float total = 0;
+                [loop] for (int y = -radius; y <= radius; y++)
+                {
+                    [loop] for (int x = -radius; x <= radius; x++)
+                    {
+                        if (x * x + y * y > radius * radius) continue;
+                        total++;
+                        if (abs(SampleMask(pixel + int2(x, y)) - value) > 0.5 / 255.0) continue;
+                        filled++;
+                        side += float2(x, y);
+                    }
+                }
+
+                // The distance at which a straight edge fills that much, which has no steps. Corners stay close to `dist`.
+                float empty = 1 - 2 * filled / total;
+                float smoothDist = empty * (0.773 + 0.138 * empty * empty) * radius + 0.5;
+                dist = clamp(smoothDist, dist - 0.7, dist + 0.7);
+
+                // Measured along the screen axis that is closest to the line, so the dashes of a straight line are all alike.
+                float along = (abs(side.x) > abs(side.y) ? pixel.y : pixel.x) + 0.5;
+                float dash = max(2.0, _EspaleOutlineDashLength * _EspaleOutlinePixelScale);
+                float period = dash * (1 + DASH_GAP);
+                float toCenter = abs(frac(along / period) - 0.5) * period;
+                return saturate(dash * 0.5 - toCenter + 0.5); // Soft ends, one pixel wide.
             }
 
             half4 OutlineFrag(OutlineVaryings input) : SV_Target
@@ -139,16 +173,11 @@ Shader "Hidden/Espale/Selection Outline"
                 int index = clamp((int)round(bestValue * 255.0) - 1, 0, MAX_OUTLINES - 1);
                 half4 color = _EspaleOutlineColors64[index];
 
-                // A checkerboard on the screen cuts the line into dashes, whichever way it runs.
-                if (_EspaleOutlineDashed64[index] > 0.5)
-                {
-                    float dash = max(2.0, _EspaleOutlineDashLength * _EspaleOutlinePixelScale);
-                    int2 cell = (int2)floor(input.positionCS.xy / dash);
-                    if (((cell.x + cell.y) & 1) != 0) discard;
-                }
+                float dist = sqrt(bestDistSq);
+                if (_EspaleOutlineDashed64[index] > 0.5) color.a *= GetDashes(pixel, bestValue, dist);
 
                 // Soft outer edge, one pixel wide.
-                color.a *= saturate(_EspaleOutlineWidth + 0.5 - sqrt(bestDistSq));
+                color.a *= saturate(_EspaleOutlineWidth + 0.5 - dist);
                 return color;
             }
             ENDHLSL
